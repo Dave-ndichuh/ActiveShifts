@@ -1,0 +1,81 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+    <div class="card card-widget">
+      <div class="card-header">
+        <div class="user-block">
+          <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+          <span class="username">Request Time Off Action</span>
+        </div>
+  
+      </div>
+      <form action="/admin/timeoff/action" method="post" class="col-6">
+        <div class="card-body" style="display: block;">
+  
+          <% if (messages.success) { %>
+          <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+          </div>
+          <% } %>
+  
+          <% if (messages.error) { %>
+          <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+          </div>
+          <% } %>
+          <br>
+
+          <div class="form-group">
+            <label for="">Employee ID</label>
+            <input type="text" class="form-control" value="<%- request_data[0].emp_id %>" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="">Employee Name</label>
+            <input type="text"  class="form-control" value="<%- request_data[0].emp_name  %>" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Reason for request</label>
+            <textarea name="reason" style="height: 100px !important; border: #fff;min-height: 75px; font-size: 15px;" rows="5" cols="50" placeholder="reason..." class="form-control" readonly> <%- request_data[0].reason  %></textarea>
+          </div>
+          <div class="form-group">
+            <label for="p_date">From</label>
+            <input type="date" id="s_date" class="form-control" value="<%- moment(request_data[0].from_date).format("YYYY-MM-DD") %>" readonly>
+          </div>
+  
+          <div class="form-group">
+            <label for="p_date">To</label>
+            <input type="date" id="e_date" class="form-control" value="<%- moment(request_data[0].to_date).format("YYYY-MM-DD") %>" readonly>
+          </div>
+
+          <input type="hidden" name="request_id" value="<%- request_data[0].request_id  %>" class="form-control">
+          <input type="hidden" class="form-control" name="emp_id" value="<%- request_data[0].emp_id %>">
+
+          <div class="form-group">
+            <label for="action">Action</label>
+            <select class="form-control" name="action" required>
+                <option value="Approved">Approved</option>
+                <option value="Declined">Declined</option>
+              </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Action Comment</label>
+            <textarea name="comment" style="height: 100px !important; border: #fff;min-height: 75px; font-size: 15px;" rows="5" cols="50" placeholder="" class="form-control"></textarea>
+          </div>
+  
+        </div>
+  
+        <div class="card-footer">
+          <div class="row">
+            <div class="col-12">
+              <input type="submit" value="Update Request" class="btn btn-success" style="width:50% ; margin:auto; background-color: teal; color: #fff;">
+            </div>
+          </div>
+        </div>
+      </form>
+  
+    </div>
+  
+  </div>

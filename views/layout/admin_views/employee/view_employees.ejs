@@ -1,0 +1,116 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+  <div class="card card-success card-outline" style="width:98%; margin:auto;">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+        <span class="username">Employees</span>
+      </div>
+
+      <div class="card-tools mt-1">
+        <% if(user_data.role_permissions.includes("13")){ %>
+        <a href="/admin/employee/form" class="btn btn-tool"><strong><i class="fa-solid fa-plus"></i>&nbsp;&nbsp; Add</strong></a>
+        <% } %>
+
+      </div>
+
+    </div>
+    <div class="card-body">
+
+      <% if (messages.success) { %>
+      <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+      </div>
+      <% } %>
+
+      <% if (messages.error) { %>
+      <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+      </div>
+      <% } %>
+
+      <table id="table_view" class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th>Employee</th>
+            <th>Identification</th>
+            <th>Contacts</th>
+            <th>Address</th>
+            <th>Deparment</th>
+            <th>Job Details</th>
+            <th>Tax Details</th>
+            <th class="text-center not-export-col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if(employees.length){ 
+                  employees.forEach(function(emp, index){ %>
+          <tr>
+            <th scope="row"><%= (index + 1) %></th>
+            <td>
+              ID: &nbsp;<%= emp.employee_id %><br>
+              Name: &nbsp;<%= emp.fullname %>
+            </td>
+            <td>
+              ID No/ SSN:&nbsp;<%= emp.id_no %><br>
+              DOB:&nbsp;<%= moment(emp.dob).format("DD-MM-YYYY") %><br>
+              Gender:&nbsp;<%= emp.gender %><br>
+            </td>
+            <td>
+              Email:&nbsp;<%= emp.email %><br>
+              Phone:&nbsp;<%= emp.phone %><br>
+              Cell Phone:&nbsp;<%= emp.phone_2 %><br>
+            </td>
+            <td>
+              <%=emp.street %>,&nbsp;
+              <%=emp.apartment %><br>
+              <%=emp.city %>,&nbsp;
+              <%=emp.state %><br>
+              <%=emp.zip_code %>
+            </td>
+            <td>
+              Title:&nbsp;<%= emp.emp_title %><br>
+              Role:&nbsp;<%= emp.role_name %><br>
+              Department:&nbsp;<%= emp.d_name %><br>
+            </td>
+            <td>
+              Job Type:&nbsp;<%= emp.job_type %><br>
+              Payment Type:&nbsp;<%= emp.payment_type %><br>
+              Amount:&nbsp;<%= emp.pay_amount %> USD<br>
+              Hired On:&nbsp;<%= moment(emp.date_hired).format("DD-MM-YYYY") %><br>
+            </td>
+            <td>
+              Tax Type: &nbsp;<%= emp.tax_type %><br>
+              Tax Deducted: &nbsp;<%= emp.tax_deducted %>
+            </td>
+
+            <td class="text-center">
+              <% if(user_data.role_permissions.includes("13")){ %>
+              <a style="width:fit-content; margin:auto;" class="btn btn-info btn-sm view" href="/admin/employee/edit/<%- emp.user_id %>"><i class="fa-solid fa-pen-to-square"></i></a>
+              <% } %>
+
+            </td>
+          </tr>
+
+          <% })} else{ %>
+          <div class="card card-widget">
+            <div class="card-header" style="text-align: center;">
+              <h3><strong>No employees found</strong> </h3> <br>
+              <% if(user_data.role_permissions.includes("13")){ %>
+              <a style="width:50%; margin:auto;" class="btn btn-info btn-sm" href="/admin/employee/form"><i class="fa-solid fa-plus"></i>&nbsp;&nbsp; Add</a>
+              <% } %>
+
+            </div>
+          </div>
+          <%}%>
+  
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div>

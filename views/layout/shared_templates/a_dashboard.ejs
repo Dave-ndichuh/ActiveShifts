@@ -1,0 +1,17 @@
+    <%- include a_header.ejs %>
+   <body class="" style="height: max-content !important;">
+      <div class="wrapper">
+      <%- include a_navigation.ejs %>
+      <% if (user_data.dashboard === "user") { %>
+      <%- include a_user_sidebar.ejs %>
+      <% } else if (user_data.dashboard === "admin") { %>
+      <%- include admin_sidebar.ejs %>
+      <% } else if (user_data.dashboard === "institution") { %>
+        <%- include inst_sidebar.ejs %>
+        <%}%>
+      <div class="content-wrapper"> 
+        <%-include a_wrapper.ejs %> 
+      </div>
+      <%- include a_footer.ejs %> 
+    </div>
+      <%- include a_js.ejs %>

@@ -1,0 +1,18 @@
+<div class="card card-widget">
+    <div class="card-header post-header">
+      <div class="user-block">
+        <span>
+          <img class="img-circle" src="/script-adminlte/dist/img/blank-profile.png" alt="User Image">
+        </span>
+       
+        <div class="username" style="margin-top: 5px !important;"><h6 style="color: #000 !important; margin-top: 5px !important;"><%= contact.full_name%></h6></div>
+        <div class="username" style="margin-top: 5px !important;"><h6 style="color: #000 !important; margin-top: 5px !important;"><%= contact.role%></h6></div>
+      </div>
+      <div class="card-tools">
+        <a href="/chats/message/<%=contact.user_id%>" type="button" class="btn btn-tool" title="menu">
+          <i class="fas fa-comment" style="font-size: 24px; color: #24D2B9;"></i>
+        </a>
+      </div>
+  
+    </div>
+  </div>

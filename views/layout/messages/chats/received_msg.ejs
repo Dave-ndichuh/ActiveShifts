@@ -1,0 +1,21 @@
+<div class="direct-chat-msg">
+  <div class="direct-chat-infos clearfix">
+    <span class="direct-chat-name float-left"><%- chat.chat_name%></span>
+    <% if (moment(chat.date_sent).isSame(moment(), 'day')) {
+        const formattedTime = moment(chat.date_sent).format('h:mm a');
+         %>
+    <span class="direct-chat-timestamp float-right"><%= `${formattedTime}` %></span>
+    <% } else {
+            const formattedDate = moment(chat.date_sent).format('DD MMM YY h:mm a'); %>
+    <span class="direct-chat-timestamp float-right"><%= formattedDate %></span>
+    <% }%>
+
+  </div>
+
+  <img class="direct-chat-img" src="/script-adminlte/dist/img/blank-profile.png" alt="User Image">
+
+  <div class="direct-chat-text message" id="<%=chat.chat_id%>" data-msg-type="<%=chat.msg_type%>" data-user-id="<%=chat.user_id%>" style="border-radius: 15px !important; background-color: #e5e5ea !important; color: #000 !important; padding-right: 5px;">
+    <%= chat.message%>
+  </div>
+
+</div>

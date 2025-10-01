@@ -1,0 +1,66 @@
+<div class="col-xs-12 col-md-12 col-lg-6">
+    <div class="card card-widget">
+      <div class="card-header">
+        <div class="user-block">
+          <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+          <span class="username">Edit Role</span>
+        </div>
+  
+      </div>
+      <form action="/admin/role/update" method="post">
+        <div class="card-body" style="display: block;">
+  
+          <% if (messages.success) { %>
+          <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+          </div>
+          <% } %>
+  
+          <% if (messages.error) { %>
+          <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+          </div>
+          <% } %>
+          <br>
+
+          <input type="text" name="role_id" value="<%- role_data[0].role_id %>" hidden>
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Role Code" name="role_code" value="<%- role_data[0].role_code %>" required>
+          </div>
+          <br>
+  
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Role Name" name="role_name" value="<%- role_data[0].role_name %>" required>
+          </div>
+          <br>
+
+          <div class="form-group">
+            <textarea name="role_description" style="height: 100px !important; border: #fff;min-height: 75px; font-size: 15px;" rows="5" cols="50" placeholder="Role description ..." class="form-control" required> <%- role_data[0].role_description %> </textarea>
+          </div>
+
+          <div class="input-group mb-3">
+            <div class="input-group-prepend mr-2">
+              <span class="col-form-label">Login To: </span>
+            </div>
+            <select class="form-control" name="role_dashboard">
+              <option value="user" <%= (role_data[0].dashboard === 'user') ? 'selected' : '' %>>User Dashboard</option>
+              <option value="admin" <%= (role_data[0].dashboard === 'admin') ? 'selected' : '' %>>Admin Dashboard</option>
+            </select>
+          </div>
+  
+        </div>
+  
+        <div class="card-footer">
+          <div class="row">
+            <div class="col-12">
+              <input type="submit" value="Save" class="btn btn-success float-right" style="margin-left:10px; float: right; background-color: teal; color: #fff;">
+            </div>
+          </div>
+        </div>
+      </form>
+  
+    </div>
+  
+  </div>

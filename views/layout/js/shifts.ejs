@@ -1,0 +1,261 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script>
+  // Clock-in shift  
+  async function clockIn(shiftId) {
+
+    let shift_start = $('#shift_start').val();
+    let clockin_bfr = $('#clockin_bfr').val();
+    let clockin_aftr = $('#clockin_aftr').val();
+    const start_time = moment(shift_start).format('YYYY-MM-DD HH:mm:ss');
+    const currentDateTime = moment();
+    const time_before = moment(start_time).subtract(clockin_bfr, 'minutes');
+    const time_after = moment(start_time).add(clockin_aftr, 'minutes');
+    let latitude = "";
+    let longitude = "";
+
+    try {
+      const position = await getCurrentLocation();
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude;
+    } catch (error) {
+      Swal.fire({
+        text: error,
+      });
+      console.error(error);
+    }
+
+    console.log(latitude);
+
+    if (currentDateTime.isBefore(time_before)) {
+
+      Swal.fire({
+        text: 'Clock-in time is outside the allowed range.',
+      });
+
+    } else if (currentDateTime.isAfter(time_after)) {
+
+      Swal.fire({
+        text: 'Late Clock-in, Contact shift supervisor.',
+      });
+
+    } else {
+
+      $.ajax({
+        type: 'POST',
+        url: '/shifts/clockin',
+        data: {
+          shift_id: shiftId,
+          latitude: latitude,
+          longitude: longitude
+        },
+        success: function(response) {
+
+          if (response.success) {
+            Swal.fire({
+              text: 'Shift clock-in at ' + response.time + ' successfull.',
+            }).then((result) => {
+              if (result.isConfirmed) {
+                window.location.href = `/shifts/view/${shiftId}`;
+              }
+            });
+          } else if (response.error == "Active Shift") {
+            Swal.fire({
+              text: 'You have an ongoing shift. Please clock out to take another shift',
+            });
+          } else if (response.error == "location") {
+            Swal.fire({
+              text: response.message,
+            });
+          } else {
+            Swal.fire({
+              text: 'Shift clock-in failed. Try again.',
+            });
+          }
+
+        },
+        error: function(error) {
+          console.error('Error occurred while clocking in', error);
+          Swal.fire({
+            text: 'Shift clock-in failed. Try again.',
+          });
+
+        }
+      });
+
+    }
+
+  }
+
+  // Clock-out shift  
+  async function clockOut(shiftId) {
+    const comments = $('#comments').val();
+    let shift_end = $('#shift_end').val();
+    let clockout_aftr = $('#clockout_aftr').val();
+    const end_time = moment(shift_end).format('YYYY-MM-DD HH:mm:ss');
+    const currentDateTime = moment();
+    const time_after = moment(end_time).add(clockout_aftr, 'minutes');
+
+    let latitude = "";
+    let longitude = "";
+
+    try {
+      const position = await getCurrentLocation();
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude;
+      console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+    } catch (error) {
+      Swal.fire({
+        text: error,
+      });
+      console.error(error);
+    }
+
+
+    if (currentDateTime.isAfter(time_after)) {
+
+      Swal.fire({
+        text: 'Late Clock-out, Contact shift supervisor.',
+      });
+
+    } else {
+
+      if (comments == '') {
+        Swal.fire({
+          text: 'Please add shift comments',
+        });
+      } else {
+        $.ajax({
+          type: 'POST',
+          url: '/shifts/clockout',
+          data: {
+            shift_id: shiftId,
+            shift_comments: comments,
+            latitude: latitude,
+            longitude: longitude
+          },
+          success: function(response) {
+            // Data contains message property, show success dialog
+            if (response.success) {
+              Swal.fire({
+                text: 'Shift clock-out at ' + response.time + ' successfull.',
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  window.location.href = `/shifts/view/${shiftId}`;
+                }
+              });
+            } else if (response.vehicle) {
+              Swal.fire({
+                text: 'You have a vehicle pending return',
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  window.location.href = `/shifts/vehicle/return`;
+                }
+              });
+            } else if (response.error == "location") {
+              Swal.fire({
+                text: response.message,
+              });
+            } else {
+              Swal.fire({
+                text: 'Shift clock-out failed. Try again.',
+              });
+            }
+
+          },
+          error: function(error) {
+            console.error('Error occurred while clocking out', error);
+            Swal.fire({
+              text: 'Shift clock-out failed. Try again.',
+            });
+
+          }
+        });
+      }
+    }
+  }
+
+  // Clock-out shift  
+  function takeShift(shiftId) {
+
+    $.ajax({
+      type: 'POST',
+      url: '/shifts/request',
+      data: {
+        shift_id: shiftId
+      },
+      success: function(response) {
+        // Data contains message property, show success dialog
+        if (response.success) {
+          Swal.fire({
+            text: 'Shift requested successfuly',
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = `/shifts/view/${shiftId}`;
+            }
+          });
+        } else {
+          Swal.fire({
+            text: 'Action failed. Try again.',
+          });
+        }
+
+      },
+      error: function(error) {
+        console.error('Error occurred', error);
+        Swal.fire({
+          text: 'Action failed. Try again.',
+        });
+
+      }
+    });
+  }
+
+
+  // Decline shift  
+  function declineShift(shiftId) {
+
+    $.ajax({
+      type: 'POST',
+      url: '/shifts/decline',
+      data: {
+        shift_id: shiftId
+      },
+      success: function(response) {
+        // Data contains message property, show success dialog
+        if (response.success) {
+          Swal.fire({
+            text: 'Shift declined successfuly.',
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = `/shifts/view/${shiftId}`;
+            }
+          });
+        } else {
+          Swal.fire({
+            text: 'Shift not declined. Try again.',
+          });
+        }
+
+      },
+      error: function(error) {
+        console.error('Error occurred while declining', error);
+        Swal.fire({
+          text: 'Shift not declined. Try again.',
+        });
+
+      }
+    });
+  }
+
+  //get geolocation
+  function getCurrentLocation() {
+    return new Promise((resolve, reject) => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(resolve, reject);
+      } else {
+        reject(new Error("Geolocation is not supported by this browser."));
+      }
+    });
+  }
+</script>

@@ -1,0 +1,296 @@
+<style>
+  #chat-container {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+  }
+
+  .ellipsis {
+    cursor: pointer;
+    float: right;
+    margin-left: 10px;
+  }
+
+  .drop-dmenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
+    display: none;
+    list-style-type: none;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    min-width: max-content;
+    width: max-content;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .drop-dmenu li {
+    padding: 5px;
+  }
+
+  .drop-dmenu li a {
+    text-decoration: none;
+    color: #333;
+  }
+
+  .drop-dmenu li:hover {
+    background-color: #f4f4f4;
+  }
+
+  .elipsis:hover .drop-dmenu,
+  .elipsis:focus .drop-dmenu {
+    display: block;
+  }
+
+  .drop-dmenu {
+    padding-inline-start: 5px !important;
+    padding-right: 10px !important;
+  }
+
+  .context-menu {
+    display: none;
+  }
+
+  .context-menu-item {
+    cursor: pointer;
+  }
+
+  .context-menu-item:hover {
+    background-color: #f2f2f2;
+  }
+</style>
+<div class="col-xs-12 col-md-12 col-lg-9">
+  <div class="card card-widget">
+    <div class="card-header">
+      <div class="user-block">
+        
+        <span>
+          <img class="img-circle" src="/script-adminlte/dist/img/blank-profile.png" alt="User Image">
+        </span>
+       
+        <div class="username" style="margin-top: 5px !important;">
+          <h6 style="color: #000 !important; margin-top: 5px !important;"><%= chat_data[0].chat_name%></h6>
+        </div>
+      </div>
+
+      <div class="card-tools" id="card-tools" tabindex="0" style="margin-top: 5px !important;">
+        <div class="context-menu" id="context-menu" style="float: left;">
+          <i class="fa fa-trash fa-xl context-menu-item delete-option" style=" font-size: 20px; color: #24D2B9; "></i>
+        </div>
+        <span class="ellipsis"><i class="fa fa-ellipsis-h fa-xl"></i></span>
+        <ul class="drop-dmenu">
+          <li><a href="/chats/delete/<%=chat_data[0].user_id%>"><i class="fa fa-trash" style="color: #24D2B9;"></i>&nbsp; &nbsp; Delete Chat </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-body" id="chat-container" style="height: 72vh; overflow: scroll;">
+      <% if(!new_chat){ 
+            chat_data.forEach(function(chat){
+                if(chat.msg_type=='Sent'){ %>
+      <%-include sent_msg.ejs %>
+      <% }else{ %>
+      <%-include received_msg.ejs %>
+      <% } })} else{ %>
+      <div class="card card-widget" id="no-message">
+        <div class="card-header" style="text-align: center;">
+          <h3><strong>Start a new conversation</strong> </h3>
+        </div>
+      </div>
+      <%}%>
+    </div>
+    <div class="card-footer" style="background-color: #fafafa !important; height: fit-content !important; ">
+    <div class="row" style="border: 1px solid #24D2B9; border-radius: 10px; padding: 5px; background-color: #fff; " >
+      <input type="text" id="chat-room" value="<%= chat_data[0].chat_room%>" hidden>
+      <input type="text" id="active-id" value="<%= user_data.employee_id%>" hidden>
+      <input type="text" id="user-id" value="<%= chat_data[0].user_id%>" hidden>
+      <div class="input-group" style="height: fit-content !important;">
+        <textarea name="message" id="message" style="height: fit-content !important; border: #fff; font-size: 15px;" placeholder="Send message..." class="form-control "></textarea>
+        <span class="input-group-append">
+          <button class="btn " onclick="sendMsg('<%=chat_data[0].user_id%>')">
+            <span class="material-symbols-outlined" style="font-size: 20px !important;width: 10px; color: #24D2B9;">send</span>
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script>
+  const chat_room = document.getElementById('chat-room').value;
+  const active_id = document.getElementById('active-id').value;
+  const chat_user_id=document.getElementById('user-id').value;;
+  
+
+  //Join chat_room
+  const socket = io();
+  socket.emit('join', chat_room);
+
+
+  // Reply to comment
+  function sendMsg(user_id) {
+    $('#no-message').css('display', 'none');
+    socket.emit('join', chat_room);
+    
+    var message = document.getElementById('message').value;
+    var chat_id = moment().format('DDMMYYHHmmss') + active_id;
+
+    if (message.trim() != '') {
+      $.ajax({
+        type: 'POST',
+        url: '/chats/send',
+        data: {
+          user_id: user_id,
+          chat_room: chat_room,
+          chat_id: chat_id,
+          message: message
+        },
+        success: function(response) {
+          if (response.error) {
+            alert("failed to send message. Try again");
+            //window.location.href = "/chats/message/" + user_id;
+          } else {
+            //window.location.href = "/chats/message/" + user_id;
+          }
+        },
+        error: function(error) {
+          alert("failed to send message. Try again");
+          console.error('Error occurred while sending message:', error);
+        }
+      });
+
+      socket.emit('message', {
+        active_id,
+        chat_room,
+        chat_id
+      });
+
+      $('#message').val ('');
+
+    }
+  }
+
+  socket.on('message', (data) => {
+    console.log("Fetching  message from:" + data.active_id + " Chat Id: " + data.chat_id);
+    var msg_type='';
+    if(active_id == data.active_id){
+      msg_type = 'Sent';
+    }else{
+      msg_type = 'Received';
+    }
+    getMessage(data.chat_id,msg_type)
+
+  });
+
+function getMessage(chatId,messageType){
+
+  $.ajax({
+      type: 'POST',
+      url: '/chats/get-message',
+      data: {
+        chat_id: chatId,
+        msg_type: messageType
+      },
+      success: function(response) {
+        if (response.error) {
+          window.location.href = "/chats/message/" + chat_user_id;
+        } else {
+          $('#chat-container').prepend(response.html).scrollTop($('#chat-container').prop('scrollHeight'));
+        }
+      },
+      error: function(error) {
+        console.error('Error occurred while getting message:', error);
+      }
+    });
+}
+
+</script>
+
+
+<script>
+  const messages = document.querySelectorAll('.message');
+  const contextMenu = document.getElementById('context-menu');
+  var message_type = '';
+  var message_id = ''
+
+  function showContextMenu(event, userId, messageId, messageType) {
+    event.preventDefault();
+
+    message_type = messageType;
+    message_id = messageId;
+
+    var active_message = document.getElementById(messageId);
+    active_message.style.backgroundColor = '#d2d6de';
+    // Show the context menu at the calculated position
+    contextMenu.style.display = 'block';
+    // Store the message ID in a data attribute
+    contextMenu.setAttribute('data-user-id', userId);
+    contextMenu.setAttribute('data-message-id', messageId);
+    contextMenu.setAttribute('data-msg-type', messageType);
+  }
+
+  // Attach the context menu event listener to each message element
+  messages.forEach(message => {
+    message.addEventListener('contextmenu', function(event) {
+      showContextMenu(event, message.getAttribute('data-user-id'), message.id, message.getAttribute('data-msg-type'));
+    });
+  });
+
+  // Close the context menu when clicking outside of it
+  document.addEventListener('click', function() {
+    contextMenu.style.display = 'none';
+    var active_message = document.getElementById(message_id);
+    if (message_type == 'Received') {
+      active_message.style.backgroundColor = '#e5e5ea';
+    } else if (message_type == 'Sent') {
+      active_message.style.backgroundColor = '#24D2B9';
+    }
+
+
+  });
+
+  // Prevent the context menu from closing when clicking inside it
+  contextMenu.addEventListener('click', function(event) {
+    event.stopPropagation();
+    if (event.target.classList.contains('delete-option')) {
+      // Get the message ID from the data attribute
+      const userId = contextMenu.getAttribute('data-user-id');
+      const messageId = contextMenu.getAttribute('data-message-id');
+      const msgType = contextMenu.getAttribute('data-msg-type');
+      // Delete the message 
+      deleteMsg(userId, messageId, msgType);
+
+    }
+  });
+
+  function deleteMsg(userId, messageId, messageType) {
+
+    $.ajax({
+      type: 'POST',
+      url: '/chats/delete-message',
+      data: {
+        user_id: userId,
+        message_id: messageId,
+        message_type: messageType
+      },
+      success: function(response) {
+        if (response.error) {
+          alert("failed to delete message. Try again");
+          window.location.href = "/chats/message/" + userId;
+        } else {
+          window.location.href = "/chats/message/" + userId;
+        }
+      },
+      error: function(error) {
+        alert("failed to delete message. Try again");
+        console.error('Error occurred while deleting message:', error);
+      }
+    });
+  }
+</script>

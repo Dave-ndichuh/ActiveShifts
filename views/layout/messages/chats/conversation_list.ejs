@@ -1,0 +1,82 @@
+<style>
+  .limited-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    max-height: 48px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ellipsis {
+    cursor: pointer;
+    float: right;
+    margin-left: 10px;
+  }
+
+  .drop-dmenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
+    display: none;
+    list-style-type: none;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    min-width: max-content;
+    width: max-content;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .drop-dmenu li {
+    padding: 5px;
+  }
+
+  .drop-dmenu li a {
+    text-decoration: none;
+    color: #333;
+  }
+
+  .drop-dmenu li:hover {
+    background-color: #f4f4f4;
+  }
+
+  .card-tools:hover .drop-dmenu,
+  .card-tools:focus .drop-dmenu {
+    display: block;
+  }
+
+  .drop-dmenu {
+    padding-inline-start: 5px !important;
+    padding-right: 10px !important;
+  }
+</style>
+<div class="col-xs-12 col-md-12 col-lg-9">
+  <div class="card card-widget">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back" tabindex="0">keyboard_backspace</i></div>
+        <span class="username">Messages</span>
+      </div>
+      <div class="card-tools">
+        <a href="/chats/contacts/<%= user_data.employee_id %>" type="button" class="btn btn-tool" title="menu">
+          <i class="fa fa-plus fa-xl" style="font-size: 16px; padding-top: 20px;"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card-body" style="height: 82vh;">
+      <% if(chat_data.length){ 
+            chat_data.forEach(function(row){ %>
+      <%-include conversation_item.ejs %>
+      <% })} else{ %>
+      <div class="card card-widget">
+        <div class="card-header" style="text-align: center;">
+          <h3><strong>No messages to display</strong> </h3>
+        </div>
+      </div>
+      <%}%>
+    </div>
+  </div>
+</div>

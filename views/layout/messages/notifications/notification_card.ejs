@@ -1,0 +1,42 @@
+<div class="card card-comment" style="padding:10px 5px 10px 5px; margin-bottom: 5px; border-radius: 0 8px 8px 8px; background-color:#fff">
+<span>
+    <img class="img-circle profile-img" src="/script-adminlte/dist/img/blank-profile.png" alt="User Image" style="width: 3rem; height: 3rem;">
+  
+  
+    <span class="username">
+      <%= notification.sender%>
+    </span>
+      <% if (moment(notification.date_sent).isSame(moment(), 'day')) {
+        const formattedTime = moment(notification.date_sent).format('h:mm A');
+         %>
+      <span class="description text-muted float-right"><%= `Today at ${formattedTime}` %></span>
+  
+      <% } else {
+            const formattedDate = moment(notification.date_sent).format('DD MMM YYYY'); %>
+      <span class="description text-muted float-right"><%= formattedDate %></span>
+  
+      <% }%>
+    </span>
+    
+    <div class="comment-text" style="margin-top: 10px;">
+
+      <% if (notification.read_status ==='Not Read'){%>
+        <div class="row">
+          <a href="/notifications//user/read/<%- notification.id%>" class="col-11">
+            <p class="limited-text" style="color:  #4d4d4d;" > <strong><%- notification.message %></strong></p>
+            </a>
+          </div>
+        
+      <%} else{%>
+        <div class="row">
+          <a href="/notifications//user/read/<%- notification.id%>" class="col-11">
+            <p class="limited-text" style="color:  #4d4d4d;" > <%- notification.message %></p>
+            </a>
+          </div>
+        
+        <%}%>
+      
+    </div>
+  
+  </div>
+  <br>

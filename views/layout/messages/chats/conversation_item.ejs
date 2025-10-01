@@ -1,0 +1,38 @@
+<div class="row">
+  <div class="card-header post-header col-xs-12 col-md-12 col-lg-12">
+    <div class="user-block col-xs-12 col-md-12 col-lg-12">
+      <span>
+        <img class="img-circle" src="/script-adminlte/dist/img/blank-profile.png" alt="User Image">
+      </span>
+
+      <span class="username" style="margin-top: 1px !important; font-size: 14px; font-weight: 400;">
+        <h6 class="text-muted" style=" margin-top: 1px !important;"><%= row.chat_name%></h6>
+          <div class="card-tools float-right" tabindex="0">
+            <span class="ellipsis"><i class="fa fa-ellipsis-v" style="font-size: 12px; "></i></span>
+            <ul class="drop-dmenu">
+              <li><a href="/chats/delete/<%=chat_data[0].user_id%>"><i class="fa fa-trash" style="color: #24D2B9;"></i>&nbsp; &nbsp; Delete Chat </a></li>
+            </ul>
+          </div>
+        <% if (moment(row.date_sent).isSame(moment(), 'day')) {
+            const formattedTime = moment(row.date_sent).format('h:mm a');
+             %>
+        <span class="description float-right text-muted float-right" style="margin-top: 1px !important;"><%= `Today at ${formattedTime}` %></span>
+        <% } else {
+                const formattedDate = moment(row.date_sent).format('DD MMM YYYY'); %>
+        <span class="description float-right text-muted float-right" style="margin-top: 1px !important;"><%= formattedDate %></span>
+        <% }%>
+
+
+      </span>
+      <a href="/chats/message/<%=row. user_id%>">
+      <% if (row.read_status=='Not Read' && row.sender != user_data.employee_id){%>
+      <span class="limited-text" style="margin-left: 50px; margin-bottom: 0; font-size: 13px; font-weight: 600; color:#212529;"><%= row.message %></span>
+      <%} else{%>
+        <span class="limited-text" style="margin-left: 50px; margin-bottom: 0; font-size: 13px; color:#212529; "><%= row.message %></span>
+        <%}%>
+      </a>
+      <hr style="margin-left: 50px; margin-bottom: 0;">
+    </div>
+
+  </div>
+</div>

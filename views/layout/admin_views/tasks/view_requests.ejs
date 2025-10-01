@@ -1,0 +1,108 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+  <div class="card card-success card-outline" style="width:98%; margin:auto;">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+        <span class="username">Personel Requests</span>
+      </div>
+
+      <div class="card-tools mt-1">
+        <% if (user_data.inst_id != "") {%>
+        <a href="/admin/request/form" class="btn btn-tool"><strong><i class="fa-solid fa-plus"></i>&nbsp;&nbsp; Add</strong></a>
+        <% } %>
+
+      </div>
+
+    </div>
+    <div class="card-body">
+
+      <% if (messages.success) { %>
+      <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+      </div>
+      <% } %>
+
+      <% if (messages.error) { %>
+      <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+      </div>
+      <% } %>
+
+      <table id="table_view" class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th>Request ID</th>
+            <th>Institution</th>
+            <th>Task Details</th>
+            <th>Shift Details</th>
+            <th>Hourly Rates</th>
+            <th>Start Date</th>
+            <th class="text-center not-export-col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if(request_data.length){ 
+                    request_data.forEach(function(request, index){ %>
+          <tr>
+            <th scope="row"><%= (index + 1) %></th>
+            <td><%= request.request_id %></td>
+            <td><%= request.name %></td>
+            <td>
+              <strong>Task:</strong>&nbsp;<%= request.task_name %><br>
+              <strong>Description:</strong>&nbsp;<%= request.task_desc %><br>
+            </td>
+            <td>
+              <strong>Task Days:</strong>&nbsp;<%=request.task_days %><br>
+              <strong>Shift Time:</strong>&nbsp;<%=request.shift_time %><br>
+              <strong>Frequency:</strong>&nbsp;<%=request.task_frequency %>
+            </td>
+            <td>
+              <strong>Task Workers:</strong>&nbsp;<%=request.task_workers %><br>
+              <strong>Hours/Day:</strong>&nbsp;<%=request.hours_per_day %><br>
+              <strong>Hourly Rates:</strong>&nbsp;<%=request.hourly_rates + " USD"%>
+            </td>
+            <td>
+              <strong>Request Date:</strong>&nbsp;<%= moment(request.request_date).format("DD-MM-YYYY H:mm:ss") %><br>
+              <strong>Start Date:</strong>&nbsp;<%= moment(request.required_by).format("DD-MM-YYYY") %><br>
+              <strong>Request Status:</strong>&nbsp;<label class="<%= request.request_status === 'Active' ? 'status-completed' : request.request_status === 'Suspended' ? 'status-pending' : '' %>" style="border-radius: 5px;"><%=request.request_status %></label>
+            </td>
+
+            <td class="text-center">
+              <% if(request.request_status === 'Active'){%>
+              <% if(user_data.role === 'Institution Admin' || user_data.role_permissions.includes("28")){ %>
+              <a style="width:fit-content; margin-top:10px;" class="btn btn-danger btn-sm view" href="/admin/request/suspend/<%- request.request_id%>"><i class="fa-solid fa-ban"></i>&nbsp;&nbsp;Suspend</a>
+              <a style="width:fit-content; margin-top:10px;" class="btn btn-info btn-sm view" href="/admin/view/request/<%- request.request_id%>"><i class="fa-solid fa-eye"></i>&nbsp;&nbsp;View</a>
+
+              <% } %>
+              <% if (user_data.inst_id === "") {%>
+              <% if(user_data.role != 'Institution Admin' && user_data.role_permissions.includes("29")){ %>
+              <a style="width:fit-content; margin-top:10px;" class="btn btn-info btn-sm view" href="/admin/task/assign/shift/<%- request.request_id%>"><i class="fa-solid fa-plus"></i> &nbsp;&nbsp;Shifts</a>
+              <% } %>
+              <% } %>
+              <% }%>
+            </td>
+          </tr>
+
+          <% })} else{ %>
+          <div class="card card-widget">
+            <div class="card-header" style="text-align: center;">
+              <h3><strong>No Requests found</strong> </h3> <br>
+              <% if (user_data.inst_id != "") {%>
+              <a style="width:50%; margin:auto;" class="btn btn-info btn-sm" href="/admin/request/form"><i class="fa-solid fa-plus"></i>&nbsp;&nbsp; Add</a>
+              <% } %>
+
+            </div>
+          </div>
+          <%}%>
+    
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    </div>

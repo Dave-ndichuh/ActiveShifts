@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Active Shifts | Login</title>
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="/script-adminlte/plugins/fontawesome-free/css/all.min.css">
+  <!-- icheck bootstrap -->
+  <link rel="stylesheet" href="/script-adminlte/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="/script-adminlte/dist/css/adminlte.min.css">
+  <link rel="icon" type="image/x-icon" href="/script-adminlte/dist/img/favicon.png">
+  <style>
+    body {
+      background-color: #f1f1f1 !important;
+      height: 100vh !important;
+      padding-top: 100px;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    .login-wrapper {
+      max-width: 1080px;
+      min-height: fit-content;
+      margin: auto;
+    }
+
+    .login-container {
+      width: 520px;
+      margin: auto;
+    }
+
+    @media (max-width: 1075px) {
+
+      .login-container {
+        width: 96%;
+      }
+
+      .logo {
+      height: 90px !important;
+    }
+
+    }
+
+    .logo {
+      height: 106px;
+      max-width: 100%;
+    }
+
+    .form-control {
+      border: 1px solid #dddfe2;
+      height: 50px;
+    }
+
+    .form-control:focus {
+      border: 1px solid #1DE9B6;
+    }
+  </style>
+</head>
+
+<body class="hold-transition lockscreen">
+
+  <div class="row login-wrapper">
+    <div class="logo-container col-xs-12 col-md-8 col-lg-8" style="padding-top: 50px;">
+      <div class="row text-center" style="display: block; width: 100%; margin-bottom: 10px;">
+        <img class="logo" style="max-height: 100% !important;" src="/script-adminlte/dist/img/active-shifts-logo.png" alt=" ACTIVE SHIFTS">
+      </div>
+      <div class="row text-center" style="display: block; width: 99%; margin-bottom: 10px;">
+        <h3 class="">Active Shifts lets you manage your employee shifts and also assign them to work in shifts in different institutions.</h2>
+      </div>
+    </div>
+    <br>
+    <div class="login-container col-xs-12 col-md-4 col-lg-4">
+      <div class="card" style="padding-top: 20px; padding-bottom: 28px; border-radius: 8px !important;">
+        <div class="card-body">
+
+          <% if (messages.success) { %>
+          <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+          </div>
+          <% } %>
+
+          <% if (messages.error) { %>
+          <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+          </div>
+          <% } %>
+          <br>
+          <form method="post" action="users/auth">
+
+            <div class="card card-widget">
+              <div class="input-group">
+                <input type="email" class="form-control" autofocus="1" name="email" placeholder="Email" required>
+              </div>
+            </div>
+            <div class="card card-widget">
+              <div class="input-group">
+                <input type="password" class="form-control" placeholder="Password" name="pass" id="pass" required>
+                <div class="input-group-append">
+                  <div class="input-group-text" id="togglePassword" style="background-color: #fff;">
+                    <span class="fas fa-eye"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row text-center" style="display: block; width: 100%; margin-bottom: 10px;">
+              <input type="checkbox" name="remember">
+              <label for="rememberMe" style="font-size: 14px; font-weight: 400; ">Remember me</label>
+            </div>
+            <!-- /.col -->
+            <div class="col-11" style="margin: auto; padding-bottom: 10px;">
+              <button type="submit" class="btn btn-block" style="background-color: #26A69A; color: #fff; font-size: 18px; font-weight: 400; height: 50px;">Login</button>
+            </div>
+            <div class="col-12 text-center">
+              <a href="/pass_reset" style="color: #343a40;">Forgotten password?</a>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- jQuery -->
+  <script src="/script-adminlte/plugins/jquery/jquery.min.js"></script>
+  <!-- Bootstrap 4 -->
+  <script src="/script-adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- AdminLTE App -->
+  <script src="/script-adminlte/dist/js/adminlte.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const passwordInput = document.getElementById('pass');
+      const togglePassword = document.getElementById('togglePassword');
+
+      togglePassword.addEventListener('click', function() {
+        // Toggle the password input type attribute
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+        } else {
+          passwordInput.type = 'password';
+        }
+
+        // Toggle the eye icon's class
+        togglePassword.querySelector('span').classList.toggle('fa-eye-slash');
+      });
+    });
+  </script>
+
+  
+
+</body>
+
+</html>

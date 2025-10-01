@@ -1,0 +1,37 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+  <div class="card card-widget col-xs-12 col-md-12 col-lg-9">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back" tabindex="0">keyboard_backspace</i></div>
+        <span class="username">Contacts</span>
+      </div>
+      <div class="card-tools">
+        <form action="/chats/search" method="post">
+          <div class="input-group" style="border: 1px solid #24D2B9 !important; border-radius: 5px; padding-left: 1px;">
+            <input type="text" name="search_term" placeholder="Search more people" value="<%= search_term%>" class="form-control" style="border: transparent;">
+            <span class="input-group-append">
+              <button type="submit" class="btn"><i class="fa fa-search" aria-hidden="true"></i></button>
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tab-content">
+        <div class="tab-pane active" id="followers">
+          <% if(contacts.length){ 
+                    contacts.forEach(function(contact,index){ %>
+          <%-include contact.ejs %>
+          <% })} else{ %>
+          <div class="card card-widget col-xs-12 col-md-12 col-lg-12">
+            <div class="card-header" style="text-align: center;">
+              <h3><strong>No contacts to show</strong> </h3>
+            </div>
+          </div>
+          <%}%>
+            </div>
+          </div>
+    
+        </div>
+      </div>
+      </div> 

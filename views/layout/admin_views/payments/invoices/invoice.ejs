@@ -1,0 +1,139 @@
+<style>
+    .invoice {
+      border: 1px solid #ccc;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      margin: 0 auto;
+      padding: 20px;
+    }
+  
+    .invoice-footer {
+      text-align: center;
+    }
+  
+    .institution-logo {
+      max-width: 250px;
+      margin-bottom: 10px;
+    }
+  
+    @media (max-width: 768px) {
+      .invoice {
+        width: 100%;
+      }
+    }
+  
+    .invoice-item {
+      margin-bottom: 15px;
+    }
+  
+    .invoice-item strong {
+      display: inline-block;
+      width: 150px;
+      font-weight: bold;
+    }
+  </style>
+  <div class="col-xs-12 col-md-12 col-lg-9">
+    <div class="invoice p-3 mb-3" id="invoice">
+  
+      <div class="row ">
+        <div class="row col-12">
+          <div class="invoice-header col-xs-12 col-md-9 col-lg-9">
+            <img class="institution-logo" style="float: left !important;" src="<%- company_address[0].company_logo %>" alt="Active Shifts">
+          </div>
+          <div class="col-xs-12 col-md-3 col-lg-3">
+            <h2>INVOICE </h2>
+              INV No: <strong><%- invoice_data[0].invoice_no %></strong><br>
+              INV Date: <strong><%- moment(invoice_data[0].date_created).format("YYYY-MM-DD")  %></strong><br>
+              INV Status: <strong><%- invoice_data[0].inv_status %></strong>
+  
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="row invoice-info col-12">
+        <div class="col-sm-9 invoice-col">
+          From
+          <address>
+            <strong><%- company_address[0].company_name %></strong><br>
+            <%-company_address[0].company_address %><br>
+            <%- company_address[0].company_phone %><br>
+            <%- company_address[0].company_email %>
+          </address>
+        </div>
+  
+        <div class="col-sm-3 invoice-col">
+          To
+          <address>
+            <strong><%- inst_data[0].name %></strong><br>
+            <%- inst_data[0].address %><br>
+            <%- inst_data[0].phone %><br>
+            <%- inst_data[0].email %>
+          </address>
+        </div>
+      </div>
+      <hr>
+      <div class="invoice-body">
+        <div class="row bg-teal col-12" style="color: #fff; min-height: 60px; align-items: center;">
+          <div class="col-1"><h4>#</h4></div>
+          <div class="col-8"><h4>Description</h4></div>
+          <div class="col-3"><h4>Amount</h4></div>
+        </div>
+  
+        <div class="row col-12" style="min-height: 60px; align-items: center;">
+          <div class="col-1">1</div>
+          <div class="col-8">
+            <p style="padding-top: 10px;">Payment for period starting <strong><%- moment(invoice_data[0].from_date).format("YYYY-MM-DD")%></strong> to <strong><%- moment(invoice_data[0].to_date).format("YYYY-MM-DD") %></strong> for <strong><%- invoice_data[0].inv_hours.toFixed(2) %></strong> work hours.</p>
+          </div>
+          <div class="col-3">$<%- invoice_data[0].inv_amount.toFixed(2) %></div>
+        </div>
+        <hr>
+  
+        <div class="row">
+  
+          <div class="col-4">
+          </div>
+  
+          <div class="col-8">
+            <div class="table-responsive">
+              <table class="table">
+                <tbody>
+                  <tr>
+                    <th style="width:60%">Subtotal:</th>
+                    <td>$<%- invoice_data[0].inv_amount.toFixed(2) %></td>
+                  </tr>
+                  <tr>
+                    <th>Tax (0.0%)</th>
+                    <td>$0.00</td>
+                  </tr>
+                  <tr>
+                    <th>Total Due:</th>
+                    <td>$<%- invoice_data[0].inv_amount.toFixed(2) %></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+  
+        </div>
+        <hr>
+      </div>
+    </div>
+    <div class="row no-print" style="padding-bottom: 30px;">
+      <div class="col-12" hidden>
+        <button type="button" class="btn btn-primary float-right" style="margin-right: 5px;" onclick="generatePDF('Work Invoice')">
+          <i class="fas fa-download"></i> Download invoice
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    //http://localhost:3000/shifts/invoice/view/INV-202406014686
+    function generatePDF(fileName) {
+      var to_print = document.getElementById('invoice');
+      html2pdf(to_print, {
+        filename: fileName + '.pdf'
+      });
+    }
+  </script>

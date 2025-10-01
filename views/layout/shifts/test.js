@@ -1,0 +1,10 @@
+"inst_id",
+ "name",
+ "email",
+ "phone",
+ "mobile",
+ "contact_person",
+ "contact_phone",
+ "address",
+ "ist_status",
+ "date_created"

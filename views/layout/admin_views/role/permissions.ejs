@@ -1,0 +1,296 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+  <div class="card card-widget card-success">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+        <span class="username">Permissions - <%- role_data[0].role_code  %> - <%- role_data[0].role_name %> </span>
+      </div>
+
+    </div>
+    <form action="/admin/role/add/permissions" method="post">
+      <div class="card-body" style="display: block;">
+        <br>
+        <input type="hidden" name="role_id" value="<%- role_data[0].role_id %>">
+        <div class="card card-widget card-danger card-outline col-sm-12 col-md-12 col-lg-6">
+          <div class="card-header">
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input" type="checkbox" id="select_all">
+                <label for="select_all" class="custom-control-label">Select All</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-info card-outline">
+          <div class="card-header">
+            <h5 class="card-title">Shift Permissions</h5>
+          </div>
+          <div class="card-body">
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="shift_view" name="permissions[]" value="1" <%= (role_data[0].role_permissions.includes("1")) ? 'checked' : '' %>>
+                <label for="shift_view" class="custom-control-label">View shifts</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="open_shifts" name="permissions[]" value="2" <%= (role_data[0].role_permissions.includes("2")) ? 'checked' : '' %>>
+                <label for="open_shifts" class="custom-control-label">View open shifts</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="dropped_shifts" name="permissions[]" value="3" <%= (role_data[0].role_permissions.includes("3")) ? 'checked' : '' %>>
+                <label for="dropped_shifts" class="custom-control-label">View dropped shifts</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="history" name="permissions[]" value="4" <%= (role_data[0].role_permissions.includes("4")) ? 'checked' : '' %>>
+                <label for="history" class="custom-control-label">View shift history</label>
+              </div>
+            </div>
+            <br>
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="time_off" name="permissions[]" value="5" <%= (role_data[0].role_permissions.includes("5")) ? 'checked' : '' %>>
+                <label for="time_off" class="custom-control-label">View time off requests</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="vehicles" name="permissions[]" value="6" <%= (role_data[0].role_permissions.includes("6")) ? 'checked' : '' %>>
+                <label for="vehicles" class="custom-control-label">View Vehicles</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <br>
+
+        <div class="card card-warning card-outline">
+          <div class="card-header">
+            <h5 class="card-title">Payment Permissions</h5>
+          </div>
+          <div class="card-body">
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="tax_rates" name="permissions[]" value="7" <%= (role_data[0].role_permissions.includes("7")) ? 'checked' : '' %>>
+                <label for="tax_rates" class="custom-control-label"> View tax rates</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="shift_payments" name="permissions[]" value="8" <%= (role_data[0].role_permissions.includes("8")) ? 'checked' : '' %>>
+                <label for="shift_payments" class="custom-control-label">View shift payments</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="received_invoices" name="permissions[]" value="9" <%= (role_data[0].role_permissions.includes("9")) ? 'checked' : '' %>>
+                <label for="received_invoices" class="custom-control-label">View received invoices</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="send_invoices" name="permissions[]" value="10" <%= (role_data[0].role_permissions.includes("10")) ? 'checked' : '' %>>
+                <label for="send_invoices" class="custom-control-label">Send invoices</label>
+              </div>
+            </div>
+            <br>
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="sent_invoices" name="permissions[]" value="11" <%= (role_data[0].role_permissions.includes("11")) ? 'checked' : '' %>>
+                <label for="sent_invoices" class="custom-control-label">View sent invoices</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="approve_pay" name="permissions[]" value="33" <%= (role_data[0].role_permissions.includes("33")) ? 'checked' : '' %>>
+                <label for="sapprove_pay" class="custom-control-label">Approve / Decline shift for payment</label>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <br>
+
+        <div class="card card-danger card-outline">
+          <div class="card-header">
+            <h5 class="card-title">User Permissions</h5>
+          </div>
+          <div class="card-body">
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="employees" name="permissions[]" value="12" <%= (role_data[0].role_permissions.includes("12")) ? 'checked' : '' %>>
+                <label for="employees" class="custom-control-label"> View employees</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="add_employees" name="permissions[]" value="13" <%= (role_data[0].role_permissions.includes("13")) ? 'checked' : '' %>>
+                <label for="add_employees" class="custom-control-label">Add, Edit, Delete Employees </label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="emergency_contact" name="permissions[]" value="14" <%= (role_data[0].role_permissions.includes("14")) ? 'checked' : '' %>>
+                <label for="emergency_contact" class="custom-control-label">View employee emergency contacts</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="edit_contact" name="permissions[]" value="15" <%= (role_data[0].role_permissions.includes("15")) ? 'checked' : '' %>>
+                <label for="edit_contact" class="custom-control-label">Edit employee emergency contacts</label>
+              </div>
+            </div>
+            <br>
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="roles" name="permissions[]" value="16" <%= (role_data[0].role_permissions.includes("16")) ? 'checked' : '' %>>
+                <label for="roles" class="custom-control-label">View Roles</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="permissions" name="permissions[]" value="17" <%= (role_data[0].role_permissions.includes("17")) ? 'checked' : '' %>>
+                <label for="permissions" class="custom-control-label"> Add, Edit, Role Permissions</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="departments" name="permissions[]" value="18" <%= (role_data[0].role_permissions.includes("18")) ? 'checked' : '' %>>
+                <label for="departments" class="custom-control-label">View departments</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="add_departments" name="permissions[]" value="19" <%= (role_data[0].role_permissions.includes("19")) ? 'checked' : '' %>>
+                <label for="add_departments" class="custom-control-label">Add, Edit, Delete Departments</label>
+              </div>
+            </div>
+            <br>
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="institutions" name="permissions[]" value="20" <%= (role_data[0].role_permissions.includes("20")) ? 'checked' : '' %>>
+                <label for="institutions" class="custom-control-label">View Institutions</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="add_inst" name="permissions[]" value="21" <%= (role_data[0].role_permissions.includes("21")) ? 'checked' : '' %>>
+                <label for="add_inst" class="custom-control-label">Add, Edit, Delete Departments</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="system_users" name="permissions[]" value="22" <%= (role_data[0].role_permissions.includes("22")) ? 'checked' : '' %>>
+                <label for="system_users" class="custom-control-label"> View System Users</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="reset_pass" name="permissions[]" value="23" <%= (role_data[0].role_permissions.includes("23")) ? 'checked' : '' %>>
+                <label for="reset_pass" class="custom-control-label">Activate, Deactivate, Reset Password for system user</label>
+              </div>
+            </div>
+            <br>
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="add_user" name="permissions[]" value="24" <%= (role_data[0].role_permissions.includes("24")) ? 'checked' : '' %>>
+                <label for="add_user" class="custom-control-label">Add System user</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="inst_admin" name="permissions[]" value="25" <%= (role_data[0].role_permissions.includes("25")) ? 'checked' : '' %>>
+                <label for="inst_admin" class="custom-control-label">View Institution Admins</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="add_instadmin" name="permissions[]" value="26" <%= (role_data[0].role_permissions.includes("26")) ? 'checked' : '' %>>
+                <label for="add_instadmin" class="custom-control-label">Add, Edit, Activate, Deactivate, Reset Password for institution admins</label>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <br>
+
+        <div class="card card-info card-outline">
+          <div class="card-header">
+            <h5 class="card-title">Task Permissions</h5>
+          </div>
+          <div class="card-body">
+
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="task_req" name="permissions[]" value="27" <%= (role_data[0].role_permissions.includes("27")) ? 'checked' : '' %>>
+                <label for="task_req" class="custom-control-label"> View Task Requests</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="suspend_req" name="permissions[]" value="28" <%= (role_data[0].role_permissions.includes("28")) ? 'checked' : '' %>>
+                <label for="suspend_req" class="custom-control-label">Suspend Task Request</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="task_shifts" name="permissions[]" value="29" <%= (role_data[0].role_permissions.includes("29")) ? 'checked' : '' %>>
+                <label for="task_shifts" class="custom-control-label">Assign Shifts to requests</label>
+              </div>
+            </div>
+            <br>
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="clock_in" name="permissions[]" value="30" <%= (role_data[0].role_permissions.includes("30")) ? 'checked' : '' %>>
+                <label for="clock_in" class="custom-control-label">Clock-in, Clock-out for late employee Clock-in and Clock-out</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <br>
+
+        <div class="card card-warning card-outline">
+          <div class="card-header">
+            <h5 class="card-title">Others</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="company_desc" name="permissions[]" value="31" <%= (role_data[0].role_permissions.includes("31")) ? 'checked' : '' %>>
+                <label for="company_desc" class="custom-control-label"> Add, Edit company description</label>
+              </div>
+
+              <div class="custom-control custom-checkbox col-3">
+                <input class="custom-control-input permission-item" type="checkbox" id="system_settings" name="permissions[]" value="32" <%= (role_data[0].role_permissions.includes("32")) ? 'checked' : '' %>>
+                <label for="system_settings" class="custom-control-label">View, Edit system settings</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <br>
+
+        <div class="row col-12 text-center">
+          <input type="submit" value="Update Pemissions" class="btn btn-success col-lg-4" style="margin-left:10px; background-color: #20c997; color: #fff;">
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+  const selectAllCheckbox = document.getElementById('select_all');
+  const checkboxes = document.querySelectorAll('.permission-item');
+
+  selectAllCheckbox.addEventListener('change', function() {
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = this.checked;
+    });
+  });
+
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+      if (!this.checked) {
+        selectAllCheckbox.checked = false;
+      } else if (Array.from(checkboxes).every(chk => chk.checked)) {
+        selectAllCheckbox.checked = true;
+      }
+    });
+  });
+</script>

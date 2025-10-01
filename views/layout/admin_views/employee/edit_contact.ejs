@@ -1,0 +1,133 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+    <div class="card card-widget">
+      <div class="card-header">
+        <div class="user-block">
+          <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+          <span class="username">Edit Emergency Contact - <%- contact[0].employee_name %> </span>
+        </div>
+  
+      </div>
+      <form action="/admin/contact/update" method="post">
+        <div class="card-body" style="display: block;">
+  
+          <% if (messages.success) { %>
+          <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+          </div>
+          <% } %>
+  
+          <% if (messages.error) { %>
+          <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+          </div>
+          <% } %>
+          <br>
+          <input type="hidden" name="user_id" value="<%- contact[0].user_id %>">
+          <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Full Name: </span>
+                </div>
+                <input type="text" class="form-control" name="contact_name" value="<%- contact[0].fullname %>"  required>
+              </div>
+            </div>
+  
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Phone: </span>
+                </div>
+                <input type="tel" class="form-control" name="contact_phone" value="<%- contact[0].phone %>" required>
+              </div>
+            </div>
+  
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Cell Phone: </span>
+                </div>
+                <input type="tel" class="form-control" name="contact_phone_2" value="<%- contact[0].phone_2 %>" >
+              </div>
+            </div>
+          </div>
+          <br>
+  
+          <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Street Address: </span>
+                </div>
+                <input type="text" class="form-control" name="contact_street" value="<%- contact[0].street %>" required>
+              </div>
+            </div>
+  
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Apartment: </span>
+                </div>
+                <input type="text" class="form-control" name="contact_apartment" value="<%- contact[0].apartment %>" required>
+              </div>
+            </div>
+  
+          </div>
+          <br>
+          <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">City: </span>
+                </div>
+                <input type="text" class="form-control" name="contact_city" value="<%- contact[0].city %>" required>
+              </div>
+            </div>
+  
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">State: </span>
+                </div>
+                <input type="text" class="form-control" name="contact_state" value="<%- contact[0].state %>" required>
+              </div>
+            </div>
+  
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Zip Code: </span>
+                </div>
+                <input type="number" class="form-control" name="contact_code" value="<%- contact[0].zip_code %>" required>
+              </div>
+            </div>
+          </div>
+          <br>
+  
+          <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-4">
+              <div class="input-group mb-3">
+                <div class="input-group-prepend col-2" style="min-width: fit-content;">
+                  <span class="col-form-label text-nowrap">Relationship: </span>
+                </div>
+                <input type="text" class="form-control" name="contact_relationship" value="<%- contact[0].relationship %>" required>
+              </div>
+            </div>
+          </div>
+          <hr>
+
+        </div>
+        <div class="card-footer">
+          <div class="row">
+            <div class="col-12">
+              <input type="submit" value="Update Details" class="btn btn-success float-right col-sm-12 col-md-4 col-lg-2-" style="margin-left:10px; float: right; background-color: teal; color: #fff;">
+            </div>
+          </div>
+        </div>
+      </form>
+  
+    </div>
+  
+  </div>

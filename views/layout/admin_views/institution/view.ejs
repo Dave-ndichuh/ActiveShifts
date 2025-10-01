@@ -1,0 +1,95 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+  <div class="card card-success card-outline" style="width:98%; margin:auto;">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+        <span class="username">Institutions</span>
+      </div>
+      <div class="card-tools mt-1">
+        <% if(user_data.role_permissions.includes("21")){ %>
+        <a href="/admin/institution/form" class="btn btn-tool"><strong><i class="fa-solid fa-plus"></i>&nbsp;&nbsp; Add</strong></a>
+        <% } %>
+      </div>
+
+    </div>
+    <div class="card-body">
+
+      <% if (messages.success) { %>
+      <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+      </div>
+      <% } %>
+
+      <% if (messages.error) { %>
+      <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+      </div>
+      <% } %>
+
+      <table id="table_view" class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th>Name</th>
+            <th>Contacts</th>
+            <th>Address</th>
+            <th>Contact Person</th>
+            <th class="text-center not-export-col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if(institution_data.length){ 
+                  institution_data.forEach(function(inst, index){ %>
+          <tr>
+            <th scope="row"><%= (index + 1) %></th>
+            <td><%=inst.name %></td>
+            <td>
+              Email:&nbsp;<%= inst.email %><br>
+              Phone:&nbsp;<%= inst.phone %><br>
+              Cell Phone:&nbsp;<%= inst.mobile %>
+            </td>
+            <td>
+              Addres:&nbsp;<%=inst.address %><br>
+              <% if (inst.location != 'null' &&  inst.location != null ) {
+              let location = inst.location;
+              if (typeof(location) === 'string'){
+            location = JSON.parse(location);
+             }%>
+              Location:&nbsp;<%= "Latitude: " + location.latitude + " - Longitude: " + location.longitude %>
+              <%}%>
+              </td>
+            <td>
+              Contact Person:&nbsp;<%= inst.contact_person %><br>
+              Phone:&nbsp;<%= inst.contact_phone %><br>
+              Email:&nbsp;<%= inst.contact_email %>
+            </td>
+            <td class="text-center">
+              <% if(user_data.role_permissions.includes("21")){ %>
+              <a style="width:20%; margin:auto;" class="btn btn-info btn-sm view" href="/admin/institution/edit/<%-inst.inst_id%>"><i class="fa-solid fa-pen-to-square"></i></a>
+              <a style="width:20%; margin:auto;" class="btn btn-danger btn-sm view" href="/admin/institution/delete/<%-inst.inst_id%>"><i class="fa-solid fa-trash"></i></a>
+              <% } %>
+
+            </td>
+          </tr>
+
+          <% })} else{ %>
+          <div class="card card-widget">
+            <div class="card-header" style="text-align: center;">
+              <h3><strong>No institutions found</strong> </h3> <br>
+              <% if(user_data.role_permissions.includes("21")){ %>
+              <a style="width:50%; margin:auto;" class="btn btn-info btn-sm" href="/admin/institution/form"><i class="fa-solid fa-plus"></i>&nbsp;&nbsp; Add</a>
+              <% } %>
+            </div>
+          </div>
+          <%}%>
+  
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  

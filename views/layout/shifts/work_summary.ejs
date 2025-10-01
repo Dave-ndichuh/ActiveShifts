@@ -1,0 +1,105 @@
+<style>
+  input,
+  select,
+  .input-group-text {
+    height: 40px !important;
+    border: 1px solid teal !important;
+    border-radius: 5px !important;
+    font-size: 15px !important;
+    background-color: #fefefe;
+  }
+
+</style>
+<div class="col-xs-12 col-md-12 col-lg-6">
+  <div class="card card-widget">
+    <div class="card-header">
+      <div class="user-block">
+        <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+        <span class="username">Work Summary</span>
+      </div>
+
+    </div>
+    <div class="card-body" style="display: block;">
+      <p> <b>From: </b> <%- invoice_dates.from_date %>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>To :</b> <%- invoice_dates.to_date %></p>
+      <br>
+      <hr>
+      <div class="row">
+        <div class="col-lg-3 col-6">
+
+          <div class="small-box ">
+            <div class="inner">
+              <h4><%- invoice_data[0].total_hours.toFixed(2)%></h4>
+              <p>Worked Hours</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+
+          <div class="small-box">
+            <div class="inner">
+              <h4><%- invoice_data[0].total_shifts%></h4>
+              <p>Shifts Worked</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+
+          <div class="small-box ">
+            <div class="inner">
+              <h4><%- invoice_data[0].shift_days %></h4>
+              <p>Shift Days</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+
+          <div class="small-box ">
+            <div class="inner">
+              <h4><%- invoice_data[0].employee_pay.toFixed(2)%> USD</h4>
+              <p>Total Earned</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <% if(pay_data.pay_settings) { %>
+      <% if(pay_data.payment_time && pay_data.min_pay) {%>
+        <div class="card-footer">
+          <form action="/shifts/send/invoice" method="post">
+            <input type="hidden" name="pay_interval" value="<%-  pay_data.pay_interval %>">
+            <input type="hidden" name="from_date" value="<%- invoice_dates.from_date %>">
+            <input type="hidden" name="to_date" value="<%- invoice_dates.to_date %>">
+            <input type="hidden" name="inv_amount" value="<%- invoice_data[0].employee_pay %>">
+            <input type="hidden" name="inv_hours" value="<%- invoice_data[0].total_hours.toFixed(2) %>">
+            <div class="row col-12 mt-4">
+              <button type="submit" class="btn btn-success col-lg-2" style=" float: right; background-color: #20c997; color: #fff;">Generate & Send Invoice</button>
+            </div>
+          </form>       
+        </div>
+      <%} else { %>
+      <div class="card card-widget card-info card-outline col-sm-12 col-md-12 col-lg-12">
+        <div class="card-header">
+          <span>
+            <p>Minimum payment amount is &nbsp;<strong><%- pay_data.min_payment %> USD</strong> and the payment interval is &nbsp;<strong><%- pay_data.pay_interval %> weeks.</strong> </p>
+          </span>
+        </div>
+      </div>
+      <% } %>
+      <% } else { %>
+      <div class="card card-widget card-info card-outline col-sm-12 col-md-12 col-lg-12">
+        <div class="card-header">
+          <span>
+            <p> Payment settings have not been configured. Contact your System Administrator </p>
+          </span>
+        </div>
+      </div>
+      <% } %>
+      <br>
+    </div>
+  </div>
+
+</div>

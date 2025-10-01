@@ -1,0 +1,99 @@
+<div class="col-xs-12 col-md-12 col-lg-12">
+    <div class="card card-widget">
+      <div class="card-header">
+        <div class="user-block">
+          <div class="card-title"> <i class="material-symbols-outlined" id="back">keyboard_backspace</i></div>
+          <span class="username">Sytem Settings</span>
+        </div>
+  
+      </div>
+      <form action="/admin/settings/save" method="post">
+        <div class="card-body" style="display: block;">
+  
+          <% if (messages.success) { %>
+          <div class="alert alert-success alert-dismissible" style="background-color:#28a745;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="icon fa fa-check"></i><%- messages.success %></h5>
+          </div>
+          <% } %>
+  
+          <% if (messages.error) { %>
+          <div class="alert alert-danger alert-dismissible" style="background-color:#dc3545;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <h5><i class="fa fa-times" aria-hidden="true"></i><%- messages.error %></h5>
+          </div>
+          <% } %>
+          <br>
+
+          <div class="card card-widget card-success col-sm-12 col-md-12 col-lg-8" style="box-shadow: none;">
+            <div class="card-header">
+              <span> <p>Shift Settings</p></span>
+            </div>
+          </div><br>
+          <input type="hidden" name="tb_values" value="<%= settings.tb_values %>">
+          <div class="col-sm-12 col-md-12 col-lg-8">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend col-4" style="min-width: fit-content;">
+                <span class="col-form-label text-nowrap">Allowed time before clock-in time (Minutes): </span>
+              </div>
+              <input type="number" class="form-control" name="clockin_bfr" value="<%= settings.clockin_bfr %>" required>
+            </div>
+          </div>
+
+          <div class="col-sm-12 col-md-12 col-lg-8">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend col-4" style="min-width: fit-content;">
+                <span class="col-form-label text-nowrap">Allowed time after clock-in time (Minutes): </span>
+              </div>
+              <input type="number" class="form-control" name="clockin_aftr" value="<%= settings.clockin_aftr %>" required>
+            </div>
+          </div>
+
+          <div class="col-sm-12 col-md-12 col-lg-8">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend col-4" style="min-width: fit-content;">
+                <span class="col-form-label text-nowrap">Allowed time after clock-out time (Minutes): </span>
+              </div>
+              <input type="number" class="form-control" name="clockout_aftr" value="<%= settings.clockout_aftr %>" required>
+            </div>
+          </div>
+
+          <br><br>
+          <hr>
+          <br><br>
+          <div class="card card-widget card-success col-sm-12 col-md-12 col-lg-8" style="box-shadow: none;">
+            <div class="card-header">
+              <span> <p>Payment Settings</p></span>
+            </div>
+          </div><br>
+
+          <div class="col-sm-12 col-md-12 col-lg-8">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend col-4" style="min-width: fit-content;">
+                <span class="col-form-label text-nowrap">Send invoice after (Weeks): </span>
+              </div>
+              <input type="number" class="form-control" name="payment_time" value="<%= settings.payment_time %>" required>
+            </div>
+          </div>
+
+          <div class="col-sm-12 col-md-12 col-lg-8">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend col-4" style="min-width: fit-content;">
+                <span class="col-form-label text-nowrap">Minimum invoice ammount (USD): </span>
+              </div>
+              <input type="number" class="form-control" name="min_payment" value="<%= settings.min_payment %>" required>
+            </div>
+          </div>
+  
+        </div>
+  
+        <div class="card-footer">
+            <div class="col-8">
+              <input type="submit" value="Save Settings" class="btn btn-success col-4" style="margin: auto; background-color: teal; color: #fff;">
+          </div>
+        </div>
+      </form>
+  
+    </div>
+  
+  </div>
